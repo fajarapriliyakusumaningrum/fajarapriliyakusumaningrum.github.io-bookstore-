@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Buku</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f7fa;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        section,
+        #daftar-buku {
+            scroll-margin-top: 90px; /* tinggi navbar */
+        }
+
+        /* NAVBAR */
+        .navbar {
+    background: rgba(10, 15, 25, 0.65); /* gelap kebiruan */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+
+        .navbar .nav-link,
+        .navbar .navbar-brand {
+            color: #fff !important;
+        }
+
+        .navbar .nav-link.active {
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* HERO SECTION */
+.hero-section {
+    background: url('https://i.pinimg.com/1200x/39/22/6b/39226be12b2e0311417fe146f240d768.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 90vh;
+    display: flex;
+    align-items: flex-end;   /* konten ke bawah */
+    padding-bottom: 120px;  /* atur jarak dari bawah */
+
+    position: relative;
+}
+
+.hero-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 0;
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-title {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.hero-text {
+    font-size: 16px;
+    opacity: 0.9;
+    margin-top: 15px;
+}
+
+.hero-btn {
+    border-radius: 30px;
+    padding: 12px 30px;
+    font-weight: 600;
+}
+
+/* TOMBOL LIHAT BUKU */
+.btn-lihat-buku {
+    background-color: #facc15;   /* warna awal */
+    color: #0f172a;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+/* SAAT CURSOR DI ATAS TOMBOL */
+.btn-lihat-buku:hover {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+}
+
+
+.hero-image img {
+    max-width: 100%;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0); }
+}
+
+/* DAFTAR BUKU */
+
+        /* JUDUL */
+        .section-title {
+            margin-bottom: 40px;
+        }
+
+        /* CARD BUKU */
+        .book-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .book-card img {
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .book-card .card-body {
+            padding: 18px;
+        }
+
+        .book-card .card-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .book-card .card-text {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .book-card .badge {
+            font-size: 12px;
+        }
+
+        .card-footer {
+            background: white;
+            border-top: none;
+            padding: 15px;
+        }
+
+        .btn-detail {
+            border-radius: 20px;
+        }
+        .filter-btn.active {
+    background-color: #0d6efd;
+    color: white;
+}
+
+
+        /* TENTANG KAMI */
+.about-section {
+    background: linear-gradient(135deg, #ffffff, #eef2ff);
+}
+
+.about-section h2 {
+    font-size: 32px;
+}
+
+.about-section p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Footer */
+.footer-simple {
+    background-color: #0f172a; /* senada dengan navbar */
+    color: #cbd5f5;
+    text-align: center;
+    padding: 18px 0;
+    font-size: 14px;
+}
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg shadow-sm sticky-top">
+    <div class="container">
+
+        <!-- BRAND -->
+        <a class="navbar-brand fw-bold" href="#"> Bookstore</a>
+
+        <button class="navbar-toggler bg-light" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- MENU TENGAH -->
+        <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+            <ul class="navbar-nav gap-4">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#daftar-buku">Daftar Buku</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#tentang">Tentang Kami</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- SEARCH KANAN -->
+        <form class="d-none d-lg-flex" onsubmit="return false;">
+    <input 
+        class="form-control me-2" 
+        type="search" 
+        placeholder="Cari buku..." 
+        id="searchInput"
+    >
+</form>
+    </div>
+</nav>
+
+<!-- HERO HOME -->
+<section id="home" class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <!-- TEXT -->
+            <div class="col-lg-6 ms-auto text-end">
+                <h1 class="hero-title">
+                    Temukan Buku <br>
+                    Favoritmu di <span style="color: #112c4c;">Bookstore</span>
+                </h1>
+
+                <p class="hero-text">
+                    Jelajahi berbagai koleksi buku fiksi, fantasi, inspiratif,
+                    hingga romantis dengan tampilan modern dan mudah digunakan.
+                </p>
+
+                <div class="mt-4">
+                    <a href="#daftar-buku" class="btn hero-btn btn-lihat-buku me-3" style="background-color: #112c4c; color: white;">
+                        Lihat Buku
+                    </a>
+                    <a href="#tentang" class="btn btn-outline-light hero-btn">
+                        Tentang Kami
+                    </a>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+ <!-- TENTANG KAMI -->
+<section id="tentang" class="about-section py-5">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <!-- TEXT -->
+            <div class="col-lg-6">
+                <h2 class="fw-bold mb-3">Tentang Bookstore</h2>
+                <p class="text-muted">
+                    <strong>Bookstore</strong> adalah website katalog buku yang
+                    menyediakan berbagai koleksi bacaan dari beragam kategori
+                    seperti fiksi, fantasi, inspiratif, dan romantis.
+                </p>
+
+                <p class="text-muted">
+                    Website ini dibuat untuk memudahkan pengguna dalam mencari,
+                    melihat detail, dan memilih buku favorit tanpa perlu login.
+                    Tampilan dibuat sederhana, modern, dan responsif.
+                </p>
+
+                <div class="row mt-4">
+                    <div class="col-4 text-center">
+                        <h4 class="fw-bold text-primary">50+</h4>
+                        <small class="text-muted">Judul Buku</small>
+                    </div>
+                    <div class="col-4 text-center">
+                        <h4 class="fw-bold text-success">10+</h4>
+                        <small class="text-muted">Kategori</small>
+                    </div>
+                    <div class="col-4 text-center">
+                        <h4 class="fw-bold text-warning">100%</h4>
+                        <small class="text-muted">Gratis</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IMAGE -->
+            <div class="col-lg-6 text-center">
+                <img src="gambar.jpg"
+                     class="img-fluid rounded-4"
+                     alt="Tentang Bookstore">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- KATEGORI -->
+<div class="container my-5">
+    <div class="row g-3 justify-content-center text-center">
+
+        <div class="col-auto">
+            <button class="btn btn-outline-primary filter-btn active" data-filter="all">
+                Semua
+            </button>
+        </div>
+
+        <div class="col-auto">
+            <button class="btn btn-outline-primary filter-btn" data-filter="fiksi">
+                Fiksi
+            </button>
+        </div>
+
+        <div class="col-auto">
+            <button class="btn btn-outline-success filter-btn" data-filter="fantasi">
+                Fantasi
+            </button>
+        </div>
+
+        <div class="col-auto">
+            <button class="btn btn-outline-warning filter-btn" data-filter="inspiratif">
+                Inspiratif
+            </button>
+        </div>
+
+        <div class="col-auto">
+            <button class="btn btn-outline-danger filter-btn" data-filter="romantis">
+                Romantis
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- DAFTAR BUKU -->
+<div id="daftar-buku" class="container my-5">
+
+    <div class="row g-4">
+
+    <!-- BUKU 1 -->
+    <div class="col-lg-3 col-md-6 book-item" data-category="fiksi">
+        <div class="card book-card h-100">
+            <img src="https://i.pinimg.com/736x/10/dc/06/10dc06814790d2159ade8a25ac61fa24.jpg" class="card-img-top" alt="Laskar Pelangi">
+            <div class="card-body">
+                <h5 class="card-title">Laskar Pelangi</h5>
+                <p class="text-muted mb-1">Andrea Hirata</p>
+                <span class="badge bg-primary mb-2">Fiksi</span>
+                <p class="card-text mt-2">
+                    Kisah perjuangan anak-anak Belitung yang penuh inspirasi.
+                </p>
+            </div>
+            <div class="card-footer bg-white border-0">
+                <a href="laskar pelangi.html" class="btn btn-outline-primary btn-sm w-100 btn-detail">
+                    Detail Buku
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUKU 2 -->
+    <div class="col-lg-3 col-md-6 book-item" data-category="fantasi">
+        <div class="card book-card h-100">
+            <img src="https://i.pinimg.com/736x/b9/70/f9/b970f956854a01648c0aca3cae176c84.jpg" class="card-img-top" alt="Bumi">
+            <div class="card-body">
+                <h5 class="card-title">Bumi</h5>
+                <p class="text-muted mb-1">Tere Liye</p>
+                <span class="badge bg-success mb-2">Fantasi</span>
+                <p class="card-text mt-2">
+                    Petualangan dunia paralel dengan kekuatan luar biasa.
+                </p>
+            </div>
+            <div class="card-footer bg-white border-0">
+                <a href="bumi.html" class="btn btn-outline-primary btn-sm w-100 btn-detail">
+                    Detail Buku
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUKU 3 -->
+    <div class="col-lg-3 col-md-6 book-item" data-category="inspiratif">
+        <div class="card book-card h-100">
+            <img src="https://i.pinimg.com/1200x/11/5a/ab/115aab39e5de49565439ff61bfcec7d3.jpg" class="card-img-top" alt="Negeri 5 Menara">
+            <div class="card-body">
+                <h5 class="card-title">Negeri 5 Menara</h5>
+                <p class="text-muted mb-1">Ahmad Fuadi</p>
+                <span class="badge bg-warning text-dark mb-2">Inspiratif</span>
+                <p class="card-text mt-2">
+                    Kisah persahabatan dan mimpi besar para santri.
+                </p>
+            </div>
+            <div class="card-footer bg-white border-0">
+                <a href="negeri_5_menara.html" class="btn btn-outline-primary btn-sm w-100 btn-detail">
+                    Detail Buku
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUKU 4 -->
+    <div class="col-lg-3 col-md-6 book-item" data-category="romantis">
+        <div class="card book-card h-100">
+            <img src="https://i.pinimg.com/1200x/8f/82/ba/8f82ba34241d0620c96e2b9eb0f66eef.jpg" class="card-img-top" alt="Dilan 1990">
+            <div class="card-body">
+                <h5 class="card-title">Dilan 1990</h5>
+                <p class="text-muted mb-1">Pidi Baiq</p>
+                <span class="badge bg-danger mb-2">Romantis</span>
+                <p class="card-text mt-2">
+                    Kisah cinta remaja Bandung yang ikonik.
+                </p>
+            </div>
+            <div class="card-footer bg-white border-0">
+                <a href="dilan_1990.html" class="btn btn-outline-primary btn-sm w-100 btn-detail">
+                    Detail Buku
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUKU 5 -->
+     <div class="col-lg-3 col-md-6 book-item" data-category="romantis">
+        <div class="card book-card h-100">
+            <img src="https://i.pinimg.com/736x/83/9d/c5/839dc541d12a4a9d648c9ad4e9385406.jpg" class="card-img-top" alt="Dilan 1990">
+            <div class="card-body">
+                <h5 class="card-title">Dikta dan Hukum</h5>
+                <p class="text-muted mb-1">Dhia'an Farah</p>
+                <span class="badge bg-danger mb-2">Romantis</span>
+                <p class="card-text mt-2">
+                    Kisah cinta remaja yang sederhana tentang kehilangan dan kedewasaan.
+                </p>
+            </div>
+            <div class="card-footer bg-white border-0">
+                <a href="dikta_hukum.html" class="btn btn-outline-primary btn-sm w-100 btn-detail">
+                    Detail Buku
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUKU 6 -->
+     <div class="col-lg-3 col-md-6 book-item" data-category="inspiratif">
+        <div class="card book-card h-100">
+            <img src="https://i.pinimg.com/736x/5b/8a/8e/5b8a8ee7505e7dd9fe8cd19a96be050e.jpg" class="card-img-top" alt="Dilan 1990">
+            <div class="card-body">
+                <h5 class="card-title">Eccedentesiast</h5>
+                <p class="text-muted mb-1">ITAKRN</p>
+                <span class="badge bg-warning text-darkmb-2">Inspiratif</span>
+                <p class="card-text mt-2">
+                    Cerita reflektif tentang luka yang tersembunyi di balik senyum.
+                </p>
+            </div>
+            <div class="card-footer bg-white border-0">
+                <a href="eccedentesiast.html" class="btn btn-outline-primary btn-sm w-100 btn-detail">
+                    Detail Buku
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUKU 7 -->
+     <div class="col-lg-3 col-md-6 book-item" data-category="fantasi">
+        <div class="card book-card h-100">
+            <img src="https://i.pinimg.com/736x/f2/b2/d8/f2b2d8a3106fd5f9c6550baa2dc47170.jpg" class="card-img-top" alt="Dilan 1990">
+            <div class="card-body">
+                <h5 class="card-title">The Midnight Library</h5>
+                <p class="text-muted mb-1">Matt Haig</p>
+                <span class="badge bg-success mb-2">Fantasi</span>
+                <p class="card-text mt-2">
+                    Novel fantasi tentang pilihan hidup dan kemungkinan yang berbeda.
+                </p>
+            </div>
+            <div class="card-footer bg-white border-0">
+                <a href="midnight_library.html" class="btn btn-outline-primary btn-sm w-100 btn-detail">
+                    Detail Buku
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUKU 8 -->
+     <div class="col-lg-3 col-md-6 book-item" data-category="fiksi">
+        <div class="card book-card h-100">
+            <img src="https://i.pinimg.com/736x/b4/39/48/b439481027ddae82a1839bda635320b2.jpg" class="card-img-top" alt="Dilan 1990">
+            <div class="card-body">
+                <h5 class="card-title">Cantik Itu Luka</h5>
+                <p class="text-muted mb-1">Eka Kurniawan</p>
+                <span class="badge bg-primary mb-2">Fiksi</span>
+                <p class="card-text mt-2">
+                    Kisah tragis keluarga dan cinta berlatar sejarah.
+                </p>
+            </div>
+            <div class="card-footer bg-white border-0">
+                <a href="cantik_itu_luka.html" class="btn btn-outline-primary btn-sm w-100 btn-detail">
+                    Detail Buku
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUKU 9 -->
+     <div class="col-lg-3 col-md-6 book-item" data-category="romantis">
+        <div class="card book-card h-100">
+            <img src="https://i.pinimg.com/1200x/bf/be/52/bfbe52e0684f889629b4dffa0df86a2e.jpg" class="card-img-top" alt="Dilan 1990">
+            <div class="card-body">
+                <h5 class="card-title">Langit Senja</h5>
+                <p class="text-muted mb-1">Lenia Seeina</p>
+                <span class="badge bg-danger mb-2">Romantis</span>
+                <p class="card-text mt-2">
+                    Cerita cinta remaja yang tumbuh perlahan di masa sekolah.
+                </p>
+            </div>
+            <div class="card-footer bg-white border-0">
+                <a href="langit_senja.html" class="btn btn-outline-primary btn-sm w-100 btn-detail">
+                    Detail Buku 
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUKU 10 -->
+     <div class="col-lg-3 col-md-6 book-item" data-category="romantis">
+        <div class="card book-card h-100">
+            <img src="https://i.pinimg.com/736x/e6/46/79/e646797b6349caddf510abf8a8bb2486.jpg" class="card-img-top" alt="Dilan 1990">
+            <div class="card-body">
+                <h5 class="card-title">01.00</h5>
+                <p class="text-muted mb-1">Ameylia Falensia</p>
+                <span class="badge bg-danger mb-2">Romantis</span>
+                <p class="card-text mt-2">
+                    Percakapan tengah malam tentang perasaan yang terpendam.
+                </p>
+            </div>
+            <div class="card-footer bg-white border-0">
+                <a href="01.00.html" class="btn btn-outline-primary btn-sm w-100 btn-detail">
+                    Detail Buku
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUKU 11 -->
+     <div class="col-lg-3 col-md-6 book-item" data-category="inspiratif">
+        <div class="card book-card h-100">
+            <img src="https://i.pinimg.com/736x/6d/40/5c/6d405c60a283452a88aabd69c96d28ff.jpg" class="card-img-top" alt="Dilan 1990">
+            <div class="card-body">
+                <h5 class="card-title">Agrava</h5>
+                <p class="text-muted mb-1">Lusiafriaa</p>
+                <span class="badge bg-warning text-dark mb-2">Inspiratif</span>
+                <p class="card-text mt-2">
+                    Perjalanan batin untuk berdamai dengan masa lalu.
+                </p>
+            </div>
+            <div class="card-footer bg-white border-0">
+                <a href="agrava.html" class="btn btn-outline-primary btn-sm w-100 btn-detail">
+                    Detail Buku
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUKU 12 -->
+     <div class="col-lg-3 col-md-6 book-item" data-category="inspiratif">
+        <div class="card book-card h-100">
+            <img src="https://i.pinimg.com/736x/35/f6/c1/35f6c1c159b5dc97d4f928786de1018b.jpg" class="card-img-top" alt="Dilan 1990">
+            <div class="card-body">
+                <h5 class="card-title">Boy With A Fake Smile</h5>
+                <p class="text-muted mb-1">Indah Muladiatin</p>
+                <span class="badge bg-warning text-dark mb-2">Inspiratif</span>
+                <p class="card-text mt-2">
+                   Kisah remaja dengan senyum palsu dan luka batin.
+                </p>
+            </div>
+            <div class="card-footer bg-white border-0">
+                <a href="boy_fake_smile.html" class="btn btn-outline-primary btn-sm w-100 btn-detail">
+                    Detail Buku
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</div>
+
+<footer class="footer-simple">
+    © 2026 Bookstore. All rights reserved.
+</footer>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const daftarBuku = document.getElementById("daftar-buku");
+
+    searchInput.addEventListener("focus", () => {
+        daftarBuku.scrollIntoView({
+            behavior: "smooth"
+        });
+    });
+
+    const books = document.querySelectorAll(".book-item");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    // SEARCH BUKU
+    searchInput.addEventListener("keyup", function () {
+        const keyword = searchInput.value.toLowerCase();
+
+        books.forEach(book => {
+            const title = book.querySelector(".card-title").innerText.toLowerCase();
+            const author = book.querySelector(".text-muted").innerText.toLowerCase();
+
+            book.style.display =
+                title.includes(keyword) || author.includes(keyword)
+                    ? "block"
+                    : "none";
+        });
+    });
+
+    // FILTER KATEGORI
+    filterButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            const filter = btn.getAttribute("data-filter");
+
+            // reset search saat kategori diklik
+            searchInput.value = "";
+
+            books.forEach(book => {
+                const category = book.getAttribute("data-category");
+
+                book.style.display =
+                    filter === "all" || category === filter
+                        ? "block"
+                        : "none";
+            });
+        });
+    });
+
+    // TOMBOL AKTIVE BERUBAH WARNA
+    filterButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+    });
+});
+
+</script>
+
+</body>
+</html>
